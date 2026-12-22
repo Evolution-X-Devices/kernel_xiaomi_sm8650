@@ -619,7 +619,7 @@ int get_charger_partition_info_1(void)
 int set_charger_partition_info_1(void)
 {
 	int ret = 0;
-	charger_partition_info_1 info_1 = {.power_off_mode = 2, .zero_speed_mode = 2, .test = 0x23456789, .reserved = 0};
+	charger_partition_info_1 info_1 = {.power_off_mode = 1, .zero_speed_mode = 2, .test = 0x23456789, .reserved = 0};
 
 	ret = charger_partition_alloc(CHARGER_PARTITION_HOST_KERNEL, CHARGER_PARTITION_INFO_1, sizeof(charger_partition_info_1));
 	if(ret < 0) {
@@ -689,7 +689,7 @@ static void charger_partition_work(struct work_struct *work)
 			pr_err("[ChgPartition] get partition info ok\n");
 			charger_partition->is_charger_partition_rdy = true;
 			check_charger_partition_header();
-			/*reset info_1: power_off_mode and zero_speed_mode*/
+			/*enable power_off_mode (offline charging) and reset zero_speed_mode*/
 			get_charger_partition_info_1();
 			set_charger_partition_info_1();
 			get_charger_partition_info_1();
@@ -710,7 +710,7 @@ static void charger_partition_work(struct work_struct *work)
 					pr_err("[ChgPartition] get partition info ok\n");
 					check_charger_partition_header();
 					charger_partition->is_charger_partition_rdy = true;
-					/*reset info_1: power_off_mode and zero_speed_mode*/
+					/*enable power_off_mode (offline charging) and reset zero_speed_mode*/
 					get_charger_partition_info_1();
 					set_charger_partition_info_1();
 					get_charger_partition_info_1();
