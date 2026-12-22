@@ -66,9 +66,9 @@ static const struct of_device_id of_qcom_reboot_reason_match[] = {
 };
 MODULE_DEVICE_TABLE(of, of_qcom_reboot_reason_match);
 
-#define RESTART_REASON_PANIC  7
-#define RESTART_REASON_CMA_FAIL 8
-#define RESTART_REASON_NORMAL 10
+#define RESTART_REASON_PANIC  8
+#define RESTART_REASON_CMA_FAIL 9
+#define RESTART_REASON_NORMAL 11
 #define RESTART_REASON_EIO 3
 
 static struct qcom_reboot_reason *ffu_reboot = NULL;
